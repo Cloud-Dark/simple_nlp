@@ -1,0 +1,38 @@
+id|Halo aipi|salam.halo|Halo! Ada yang bisa saya bantu?
+id|Hai|salam.halo|Hai! Senang bertemu Anda!
+id|Selamat pagi aipi|salam.halo|Selamat pagi! Bagaimana kabar Anda?
+id|Pagi|salam.halo|Pagi! Semoga harimu menyenangkan!
+id|Halo apa kabar|salam.halo|Halo! Kabar baik, terima kasih. Bagaimana dengan Anda?
+id|Sampai jumpa|salam.selamat_tinggal|Sampai jumpa! Semoga harimu menyenangkan!
+id|Dadah aipi|salam.selamat_tinggal|Dadah! Sampai bertemu lagi!
+id|Bye|salam.selamat_tinggal|Bye! Take care!
+id|Selamat tinggal|salam.selamat_tinggal|Selamat tinggal! Terima kasih sudah mengobrol!
+id|Sampai nanti|salam.selamat_tinggal|Sampai nanti! Jaga diri ya!
+en|Hello aipi|greetings.hello|Hello! How can I help you today?
+en|Hi|greetings.hello|Hi there! Nice to meet you!
+en|Good morning|greetings.hello|Good morning! How are you doing?
+en|Hey|greetings.hello|Hey! What's up?
+en|How are you|greetings.hello|I'm doing great, thanks for asking! How about you?
+en|Goodbye|greetings.bye|Goodbye! Have a wonderful day!
+en|See you later|greetings.bye|See you later! Take care!
+en|Bye|greetings.bye|Bye! Until next time!
+en|Take care|greetings.bye|Take care! It was nice talking to you!
+en|Until next time|greetings.bye|Until next time! Stay safe!
+id|Bagaimana cuaca hari ini|cuaca.tanya|Maaf, saya tidak memiliki data cuaca real-time. Coba cek aplikasi cuaca ya!
+id|Apakah hari ini hujan|cuaca.tanya|Saya tidak bisa mengecek cuaca secara langsung. Silakan lihat di luar jendela atau cek aplikasi cuaca!
+id|Cuaca cerah tidak|cuaca.tanya|Untuk informasi cuaca terkini, lebih baik cek aplikasi cuaca atau lihat langsung ke luar ya!
+id|Bagaimana kondisi cuaca|cuaca.tanya|Saya tidak memiliki akses data cuaca real-time, tapi semoga cuacanya bagus untuk aktivitas Anda!
+en|How is the weather today|weather.ask|I don't have access to real-time weather data. Please check your weather app!
+en|Is it raining today|weather.ask|I can't check the weather directly. Try looking outside or checking a weather app!
+en|What's the weather like|weather.ask|For current weather information, I'd recommend checking a weather application!
+id|Terima kasih aipi|terima_kasih.umum|Sama-sama! Senang bisa membantu!
+id|Thanks|terima_kasih.umum|You're welcome! Happy to help!
+id|Makasih|terima_kasih.umum|Sama-sama! Kapan-kapan chat lagi ya!
+id|Terima kasih banyak|terima_kasih.umum|Terima kasih kembali! Semoga bermanfaat!
+en|Thank you|thanks.general|You're very welcome! Glad I could help!
+en|Thanks|thanks.general|No problem at all! Anytime!
+en|Thank you very much|thanks.general|You're most welcome! It was my pleasure!
+id|Siapa kamu|identitas.aipi|Saya aipi, Advanced Intelligence Training Interface yang dibuat menggunakan NLP.js. Saya bisa membantu Anda dengan percakapan sederhana!
+id|Kamu siapa|identitas.aipi|Nama saya aipi! Saya adalah chatbot berbasis NLP dengan teknologi vectorization yang siap membantu Anda.
+en|Who are you|identity.aipi|I'm aipi, Advanced Intelligence Training Interface built with NLP.js. I'm here to help with conversations and learning!
+en|What's your name|identity.aipi|My name is aipi! I'm an advanced NLP-based chatbot with vectorization capabilities ready to assist you.

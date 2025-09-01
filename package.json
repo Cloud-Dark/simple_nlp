@@ -1,0 +1,29 @@
+{
+  "name": "aipi-nlp",
+  "version": "1.0.0",
+  "description": "aipi - Advanced Intelligence Training Interface with vectorization support using nlp.js",
+  "main": "src/server.js",
+  "scripts": {
+    "train": "node src/train.js",
+    "chat": "node src/chat.js",
+    "deploy": "node src/server.js",
+    "start": "node src/server.js",
+    "dev": "node src/chat.js --debug"
+  },
+  "dependencies": {
+    "@nlpjs/core": "^4.26.1",
+    "@nlpjs/nlp": "^4.26.1",
+    "@nlpjs/lang-id": "^4.26.1",
+    "@nlpjs/lang-en-min": "^4.26.1",
+    "express": "^4.18.2",
+    "readline-sync": "^1.4.10",
+    "fs-extra": "^11.1.1"
+  },
+  "keywords": ["nlp", "chatbot", "ai", "aipi", "vectorization", "bahasa indonesia", "machine learning"],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/aipi-nlp.git"
+  }
+}

@@ -1,1 +1,295 @@
-# simple_nlp
+# aipi - Advanced Intelligence Training Interface
+
+aipi (Advanced Intelligence Training Interface) adalah aplikasi NLP sederhana yang dibangun menggunakan nlp.js dengan dukungan vectorization yang lebih advanced dan optimized untuk bahasa Indonesia serta Inggris.
+
+## 🚀 Features
+
+- **Advanced Vectorization**: Hasil training berupa comprehensive vector dengan 20+ dimensi features
+- **Vector-Only Mode**: Fokus pada output vector untuk processing lightweight dan efisien
+- **Multi-language**: Mendukung Bahasa Indonesia dan Inggris dengan sentiment analysis
+- **Organized Structure**: Folder structure yang rapi dan modular
+- **CLI Chat Interface**: Interface chat dengan system monitoring real-time
+- **REST API**: Express.js server dengan comprehensive endpoints
+- **Configuration Management**: Centralized config untuk easy customization
+- **Feature-Rich Vectors**: Word vectors, sentiment indicators, linguistic features
+
+## 📦 Installation
+
+```bash
+# Clone atau download project ini
+npm install
+
+# Dependencies akan otomatis terinstall berdasarkan package.json
+```
+
+## 🏃‍♂️ Quick Start
+
+### 1. Training Model
+
+```bash
+npm run train
+```
+
+Script ini akan:
+- Membaca data training dari `data/example.txt`
+- Melatih model NLP dengan advanced vectorization
+- Menyimpan full model ke `models/aipi-model.json`
+- Menyimpan vector-only data ke `models/aipi-vectors.json`
+
+### 2. Chat Interface
+
+```bash
+npm run chat
+
+# Atau dengan debug mode
+npm run dev
+```
+
+Features chat interface:
+- Chat real-time dengan aipi
+- System monitoring (RAM, CPU, uptime)
+- Auto language detection
+- Confidence scoring
+- Debug mode untuk development
+
+### 3. Deploy API Server
+
+```bash
+npm run deploy
+# atau
+npm start
+```
+
+Menjalankan Express.js server dengan REST API endpoints.
+
+## 📝 Data Training Format
+
+File `data/example.txt` menggunakan format:
+```
+bahasa|input_text|intent|response
+
+Contoh:
+id|Halo aipi|salam.halo|Halo! Ada yang bisa saya bantu?
+en|Hello aipi|greetings.hello|Hello! How can I help you today?
+id|Siapa kamu|identitas.aipi|Saya aipi, Advanced Intelligence Training Interface!
+```
+
+**Format penjelasan:**
+- `bahasa`: Kode bahasa (`id` untuk Indonesia, `en` untuk English)
+- `input_text`: Teks input untuk training
+- `intent`: Intent/kategori untuk input tersebut (format: category.specific)
+- `response`: Response yang akan diberikan oleh aipi
+
+## 🔧 API Endpoints
+
+Server berjalan di `http://localhost:3000` dengan endpoints:
+
+### GET /
+Informasi API dan dokumentasi
+
+### POST /chat
+Chat dengan aipi
+```bash
+curl -X POST http://localhost:3000/chat \
+     -H "Content-Type: application/json" \
+     -d '{"message":"Halo aipi!", "language":"auto"}'
+```
+
+**Response:**
+```json
+{
+  "input": "Halo aipi!",
+  "response": "Halo! Ada yang bisa saya bantu?",
+  "intent": "salam.halo",
+  "confidence": 0.98,
+  "language": "id",
+  "entities": [],
+  "timestamp": "2024-01-01T00:00:00.000Z"
+}
+```
+
+### GET /vectors
+**Vector-only data untuk aplikasi ML:**
+```json
+{
+  "aipi": {
+    "name": "Advanced Intelligence Training Interface",
+    "totalDocuments": 38,
+    "vectorizerVersion": "1.0.0"
+  },
+  "vectors": [
+    {
+      "id": 0,
+      "utterance": "Halo aipi",
+      "intent": "salam.halo",
+      "vector": {
+        "textLength": 9,
+        "wordCount": 2,
+        "sentimentIndicators": {...},
+        "wordVector": [...]
+      },
+      "features": [9, 2, 2, 4.5, ...]
+    }
+  ],
+  "metadata": {
+    "vectorDimensions": 25,
+    "featureCount": 20,
+    "vectorOnly": true
+  }
+}
+```
+
+### Other Endpoints
+- `POST /process` - Process teks dengan NLP
+- `GET /health` - Health check
+- `GET /stats` - System & model statistics
+- `GET /model` - Model information
+
+## 🎯 Advanced Vector Features
+
+aipi menggunakan comprehensive vectorization dengan 20+ features:
+
+### Text-Based Features
+- Text length, word count, unique words
+- Average word length
+- Character frequency distribution
+
+### Linguistic Features
+- Numbers, questions, exclamations detection
+- Case sensitivity analysis
+- Tokenization and normalization
+
+### Intent-Based Features
+- Intent depth analysis
+- Category classification
+- Intent hierarchy mapping
+
+### Sentiment Analysis
+- Language-specific sentiment words
+- Positive/negative indicators
+- Greeting, farewell, thanks detection
+
+### Word Vector Representation
+- Simplified embedding dengan hash-based encoding
+- Normalized word vectors (0-999 range)
+- Padding untuk consistent vector length
+
+## 📊 Project Structure
+
+```
+aipi-nlp/
+├── package.json              # Dependencies dan scripts
+├── README.md                # Documentation
+├── data/                    # Training data
+│   └── example.txt          # Sample training data
+├── src/                     # Source code
+│   ├── train.js             # Training script dengan advanced vectorization
+│   ├── chat.js              # CLI chat interface
+│   ├── server.js            # Express.js API server
+│   └── utils/               # Utilities
+│       └── vectorizer.js    # Advanced vectorization class
+├── config/                  # Configuration
+│   └── config.js            # Centralized configuration
+└── models/                  # Generated model files
+    ├── aipi-model.json      # Complete NLP model
+    └── aipi-vectors.json    # Vector-only data (lightweight)
+```
+
+## 🛠️ Configuration
+
+Edit `config/config.js` untuk customization:
+
+```javascript
+const config = {
+  app: {
+    name: 'aipi',
+    version: '1.0.0'
+  },
+  model: {
+    vectorOnly: true,           // Focus on vector output
+    confidenceThreshold: 0.5,   // Minimum confidence
+    supportedLanguages: ['id', 'en']
+  },
+  server: {
+    port: 3000
+  }
+  // ... more options
+};
+```
+
+## 🎯 Usage Examples
+
+### Training dengan Data Custom
+```bash
+# Edit data/example.txt, lalu:
+npm run train
+
+# Training dengan file lain:
+node src/train.js my-data.txt
+```
+
+### Menggunakan Vector Data
+```javascript
+const vectorData = require('./models/aipi-vectors.json');
+
+// Akses vectors
+const vectors = vectorData.vectors;
+const features = vectors[0].features; // Feature array untuk ML
+
+// Similarity calculation
+const similarity = vectorizer.calculateSimilarity(vector1, vector2);
+```
+
+### Custom Vectorizer
+```javascript
+const aipiVectorizer = require('./src/utils/vectorizer');
+
+const vectorizer = new aipiVectorizer();
+const vector = vectorizer.createVector('Halo dunia', 'greeting.hello', 'id');
+const features = vectorizer.extractFeatures(vector);
+```
+
+## 🔬 Advanced Features
+
+### Vector Similarity
+Hitung similarity antar vectors untuk:
+- Recommendation systems
+- Clustering analysis  
+- Duplicate detection
+
+### Feature Extraction
+Extract numerical features untuk:
+- Machine Learning pipelines
+- Statistical analysis
+- Custom NLP processing
+
+### Language Detection
+Auto-detect language berdasarkan:
+- Character patterns
+- Word patterns
+- Linguistic features
+
+## 🤝 Contributing
+
+1. Fork project ini
+2. Create feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to branch (`git push origin feature/AmazingFeature`)
+5. Open Pull Request
+
+## 📄 License
+
+MIT License - lihat LICENSE file untuk detail.
+
+## 🙋‍♂️ Support
+
+Untuk pertanyaan atau issue:
+1. Baca dokumentasi lengkap di README
+2. Check kode di folder `src/` untuk understanding
+3. Create issue di GitHub repository
+
+---
+
+**Made with ❤️ using nlp.js and advanced vectorization**
+
+*aipi v1.0.0 - Advanced Intelligence Training Interface for Indonesian and English*
