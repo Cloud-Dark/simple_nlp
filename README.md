@@ -39,18 +39,25 @@ Script ini akan:
 ### 2. Chat Interface
 
 ```bash
+# GUI-style TUI interface (recommended)
 npm run chat
 
-# Atau dengan debug mode
+# Simple CLI interface  
+npm run chat-simple
+
+# Development mode dengan debug
 npm run dev
 ```
 
-Features chat interface:
-- Chat real-time dengan aipi
-- System monitoring (RAM, CPU, uptime)
-- Auto language detection
-- Confidence scoring
-- Debug mode untuk development
+**GUI-Style Features v2.0:**
+- **Natural Typing**: Langsung ketik tanpa perlu navigasi cursor
+- **Left Panel**: Chat interface (user ↔ aipi conversation)
+- **Right Panel**: System logs & analytics (raw response, system stats)
+- **Top Bar**: Real-time performance metrics (tokens, speed, confidence)
+- **Bottom Bar**: Quick controls dan shortcuts
+- **Smart Input**: Auto-detect language, confidence scoring
+- **Keyboard Shortcuts**: Ctrl+C (quit), F1 (help), F2 (clear)
+- **Real-time Updates**: Live stats setiap 2 detik
 
 ### 3. Deploy API Server
 
@@ -184,8 +191,11 @@ aipi-nlp/
 │   └── example.txt          # Sample training data
 ├── src/                     # Source code
 │   ├── train.js             # Training script dengan advanced vectorization
-│   ├── chat.js              # CLI chat interface
+│   ├── chat-gui-v2.js       # GUI-style TUI chat interface v2.0 (main)
+│   ├── chat-gui.js          # GUI-style TUI chat interface v1.0 (legacy)
+│   ├── chat.js              # Simple CLI chat interface (fallback)
 │   ├── server.js            # Express.js API server
+│   ├── index.js             # Entry point dan module exports
 │   └── utils/               # Utilities
 │       └── vectorizer.js    # Advanced vectorization class
 ├── config/                  # Configuration
@@ -251,6 +261,16 @@ const features = vectorizer.extractFeatures(vector);
 
 ## 🔬 Advanced Features
 
+### GUI-Style Terminal Interface v2.0
+Interface seperti desktop app tapi di terminal dengan input yang natural:
+- **Intuitive Layout**: Chat (kiri), Logs (kanan), Stats (atas), Controls (bawah)
+- **Natural Typing**: Langsung ketik apapun, otomatis masuk ke chat
+- **Real-time Analytics**: Token counting, confidence tracking, processing speed
+- **Smart Input Handling**: Auto-detect bahasa, backspace support
+- **Color-coded Interface**: User (blue), AIPI (green), System (yellow), Confidence levels
+- **Live System Monitoring**: RAM usage, CPU stats, platform info
+- **Keyboard Shortcuts**: Ctrl+C (quit), F1 (help), F2 (clear), Enter (send)
+
 ### Vector Similarity
 Hitung similarity antar vectors untuk:
 - Recommendation systems
@@ -268,6 +288,13 @@ Auto-detect language berdasarkan:
 - Character patterns
 - Word patterns
 - Linguistic features
+
+### Performance Monitoring
+Real-time tracking:
+- Token usage (input/output)
+- Processing speed (tokens/second)
+- Conversation analytics
+- System resource usage
 
 ## 🤝 Contributing
 

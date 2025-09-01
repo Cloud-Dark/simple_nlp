@@ -84,7 +84,9 @@ class aipiChat {
   async processUserInput(input) {
     const cleanInput = input.trim();
     
-    if (cleanInput === '') return null;
+    if (cleanInput === '') {
+      return { empty: true }; // Return object instead of null
+    }
     
     if (cleanInput.toLowerCase() === 'exit' || cleanInput.toLowerCase() === 'quit') {
       return { exit: true };
@@ -123,10 +125,18 @@ class aipiChat {
   }
 
   displayResponse(result) {
+    if (!result) {
+      return; // Handle null/undefined result
+    }
+    
     if (result.exit) {
       console.log('\n👋 Terima kasih sudah menggunakan aipi!');
       console.log('Sampai jumpa lagi! 🤖');
       return;
+    }
+    
+    if (result.empty) {
+      return; // Skip empty input silently
     }
     
     if (result.showStats) {

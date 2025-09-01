@@ -1,0 +1,43 @@
+{
+  "greetings": [
+    {
+      "language": "id",
+      "utterance": "Selamat pagi",
+      "response": "Selamat pagi! Bagaimana kabar Anda hari ini?"
+    },
+    {
+      "language": "id", 
+      "utterance": "Halo semuanya",
+      "response": "Halo! Senang bertemu dengan Anda!"
+    },
+    {
+      "language": "en",
+      "utterance": "Good afternoon",
+      "response": "Good afternoon! How can I assist you today?"
+    }
+  ],
+  "questions": [
+    {
+      "language": "id",
+      "utterance": "Apa itu AI?",
+      "response": "AI atau Artificial Intelligence adalah teknologi yang memungkinkan mesin untuk belajar dan mengambil keputusan seperti manusia."
+    },
+    {
+      "language": "id",
+      "utterance": "Bagaimana cara kerja chatbot?",
+      "response": "Chatbot bekerja dengan memproses input teks, memahami maksud pengguna, dan memberikan respons yang sesuai menggunakan NLP."
+    }
+  ],
+  "help": [
+    {
+      "language": "id",
+      "utterance": "Bantuan",
+      "response": "Saya bisa membantu Anda dengan pertanyaan umum, informasi, dan percakapan sederhana."
+    },
+    {
+      "language": "en",
+      "utterance": "I need help",
+      "response": "I'm here to help! You can ask me questions about various topics."
+    }
+  ]
+}

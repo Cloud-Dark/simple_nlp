@@ -6,11 +6,13 @@ const fs = require('fs-extra');
 const path = require('path');
 const config = require('../config/config');
 const aipiVectorizer = require('./utils/vectorizer');
+const DocumentParser = require('./utils/documentParser');
 
 class aipiTrainer {
   constructor() {
     this.nlp = null;
     this.vectorizer = new aipiVectorizer();
+    this.documentParser = new DocumentParser();
     this.vectorData = {
       vectors: [],
       documents: [],
@@ -35,52 +37,67 @@ class aipiTrainer {
     console.log('✅ NLP System initialized successfully!');
   }
 
-  async loadTrainingData(filePath = 'example.txt') {
-    console.log(`📖 Loading training data from: data/${filePath}`);
+  async loadTrainingData(input = 'example.txt') {
+    console.log(`📖 Loading training data from: ${input}`);
     
     try {
-      if (!await fs.pathExists(`data/${filePath}`)) {
-        console.error(`❌ Training file not found: ${filePath}`);
-        console.log('📝 Create training file with format:');
-        console.log('   language|utterance|intent|response');
-        console.log('   Example: id|halo aipi|salam.halo|Halo! Ada yang bisa saya bantu?');
-        return 0;
-      }
-
-      const data = await fs.readFile(`data/${filePath}`, 'utf8');
-      const lines = data.split('\n').filter(line => line.trim() !== '');
+      let trainingData = [];
       
-      let documentCount = 0;
+      // Cek apakah input adalah nama file atau folder
+      const inputPath = input.startsWith('data/') ? input : `data/${input}`;
       
-      for (const line of lines) {
-        const parts = line.split('|');
-        if (parts.length >= 3) {
-          const language = parts[0].trim();
-          const utterance = parts[1].trim();
-          const intent = parts[2].trim();
-          const response = parts[3] ? parts[3].trim() : null;
-          
-          if (utterance && intent) {
-            this.nlp.addDocument(language, utterance, intent);
-            
-            if (response) {
-              this.nlp.addAnswer(language, intent, response);
-            }
-            
-            this.vectorData.documents.push({
-              language,
-              utterance,
-              intent,
-              response,
-              id: documentCount
-            });
-            
-            documentCount++;
-          }
+      if (await fs.pathExists(inputPath)) {
+        const stats = await fs.stat(inputPath);
+        
+        if (stats.isDirectory()) {
+          // Parse semua file dalam folder
+          console.log('📂 Parsing all supported files in directory...');
+          trainingData = await this.documentParser.parseAllFiles(inputPath);
+        } else {
+          // Parse single file
+          trainingData = await this.documentParser.parseDocument(inputPath);
+        }
+      } else {
+        // Fallback ke parsing folder data/
+        if (input === 'example.txt' || input === '') {
+          console.log('📂 No specific file found, parsing all files in data/ folder...');
+          trainingData = await this.documentParser.parseAllFiles('data');
+        } else {
+          console.log('📂 Parsing all files in data/ folder...');
+          trainingData = await this.documentParser.parseAllFiles('data');
         }
       }
       
-      console.log(`✅ Loaded ${documentCount} training examples`);
+      if (trainingData.length === 0) {
+        console.log('⚠️ No training data found in any supported files.');
+        return 0;
+      }
+      
+      // Add data to NLP model
+      let documentCount = 0;
+      
+      for (const item of trainingData) {
+        if (item.utterance && item.intent) {
+          this.nlp.addDocument(item.language || 'id', item.utterance, item.intent);
+          
+          if (item.response) {
+            this.nlp.addAnswer(item.language || 'id', item.intent, item.response);
+          }
+          
+          this.vectorData.documents.push({
+            language: item.language || 'id',
+            utterance: item.utterance,
+            intent: item.intent,
+            response: item.response,
+            id: documentCount,
+            source: item.source || 'unknown'
+          });
+          
+          documentCount++;
+        }
+      }
+      
+      console.log(`✅ Loaded ${documentCount} training examples from ${trainingData.length} parsed entries`);
       return documentCount;
       
     } catch (error) {

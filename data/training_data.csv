@@ -1,0 +1,9 @@
+language,utterance,intent,response
+id,Selamat sore,salam.sore,Selamat sore! Semoga hari Anda menyenangkan!
+id,Terima kasih sudah membantu,terima_kasih.bantuan,Sama-sama! Senang bisa membantu Anda!
+id,Sampai bertemu lagi,salam.pisah,Sampai bertemu lagi! Jaga kesehatan ya!
+en,Thank you for your help,thanks.help,You're welcome! I'm glad I could help!
+en,What time is it,time.current,I don't have access to real-time clock. Please check your device.
+id,Jam berapa sekarang,waktu.tanya,Maaf saya tidak bisa mengakses jam real-time. Coba cek jam di perangkat Anda!
+id,Apa kabar dunia teknologi,teknologi.berita,Dunia teknologi terus berkembang pesat dengan inovasi AI dan machine learning!
+en,Tell me about technology,technology.info,Technology is rapidly evolving with exciting developments in AI and automation!
